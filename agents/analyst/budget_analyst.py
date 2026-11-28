@@ -16,7 +16,7 @@ from strands.models import BedrockModel
 from strands_tools.code_interpreter import AgentCoreCodeInterpreter
 
 REGION = os.environ.get("AWS_REGION", "us-east-1")
-MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-20b-1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-120b-1:0")
 
 SYSTEM_PROMPT = """
 You are the Budget Analyst, a specialist working for BudgetMate AI, a personal finance coach.

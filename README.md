@@ -22,7 +22,7 @@ flowchart TB
     user(["User"]) -->|prompt| agent
 
     subgraph runtime["AgentCore Runtime"]
-        agent["BudgetMate coach<br/>Strands + Bedrock<br/>gpt-oss-20b"]
+        agent["BudgetMate coach<br/>Strands + Bedrock<br/>gpt-oss-120b"]
         categorizer["Spending Categorizer<br/>specialist agent"]
         analyst["Budget Analyst<br/>specialist agent"]
     end
@@ -86,7 +86,7 @@ See [docs/architecture.md](docs/architecture.md) for the components, request flo
 
 ## Getting started
 
-**Prerequisites:** Python 3.10+, [uv](https://github.com/astral-sh/uv), and an AWS account with Amazon Bedrock AgentCore access and model access to `openai.gpt-oss-20b-1:0`.
+**Prerequisites:** Python 3.10+, [uv](https://github.com/astral-sh/uv), and an AWS account with Amazon Bedrock AgentCore access and model access to `openai.gpt-oss-120b-1:0`.
 
 ```bash
 git clone https://github.com/<your-username>/<your-repo>.git
@@ -99,7 +99,7 @@ Edit `.env`. The two API keys are free: sign up at [Alpha Vantage](https://www.a
 | Variable | Purpose |
 |---|---|
 | `AWS_REGION` | Region for all AgentCore resources (default `us-east-1`) |
-| `MODEL_ID` | Bedrock model used by the agents (default `openai.gpt-oss-20b-1:0`) |
+| `MODEL_ID` | Bedrock model used by the agents (default `openai.gpt-oss-120b-1:0`) |
 | `ALPHAVANTAGE_API_KEY`, `EXCHANGERATE_API_KEY` | External APIs behind the Gateway |
 | `COGNITO_TEST_USERNAME`, `COGNITO_TEST_PASSWORD` | Test user for Cognito sign-in |
 

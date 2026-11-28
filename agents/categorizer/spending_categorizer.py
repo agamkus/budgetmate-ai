@@ -19,7 +19,7 @@ from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent, tool
 from strands.models import BedrockModel
 
-MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-20b-1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-120b-1:0")
 
 CATEGORIES = ("Housing", "Utilities", "Groceries", "Dining", "Transportation", "Shopping", "Subscriptions",
               "Health", "Entertainment", "Travel", "Debt Payments", "Transfers", "Income", "Other")

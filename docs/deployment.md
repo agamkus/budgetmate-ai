@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - An AWS account with access to Amazon Bedrock AgentCore in your region (default `us-east-1`)
-- Model access enabled in the Bedrock console for `openai.gpt-oss-20b-1:0`
+- Model access enabled in the Bedrock console for `openai.gpt-oss-120b-1:0`
 - IAM permissions for Bedrock AgentCore, Amazon Cognito, Amazon ECR, AWS CodeBuild, IAM role creation, AWS Lambda (notebook 10), AWS Secrets Manager (API-key credential providers) and Amazon CloudWatch
 - Free API keys from [Alpha Vantage](https://www.alphavantage.co/support/#api-key) and [ExchangeRate-API](https://www.exchangerate-api.com/); see [how to get them](implementation-guide.md#02-get-your-api-keys)
 - Python 3.10+ and [uv](https://github.com/astral-sh/uv)

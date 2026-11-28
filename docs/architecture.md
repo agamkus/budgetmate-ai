@@ -23,7 +23,7 @@ flowchart LR
     mem[("AgentCore Memory<br/>BudgetMateMemory")]
     ci["Code Interpreter"]
     cognito["Amazon Cognito<br/>client-credentials token"]
-    bedrock["Amazon Bedrock<br/>openai.gpt-oss-20b-1:0"]
+    bedrock["Amazon Bedrock<br/>openai.gpt-oss-120b-1:0"]
     alpha["Alpha Vantage"]
     er["ExchangeRate-API"]
     cw["CloudWatch<br/>traces, logs, evaluations"]
@@ -141,7 +141,7 @@ All settings come from environment variables (see `.env.example`) and are resolv
 | Setting | Variable | Default |
 |---|---|---|
 | Region | `AWS_REGION`, then `AWS_DEFAULT_REGION` (the notebooks set both, because boto3 only reads `AWS_DEFAULT_REGION`) | `us-east-1` |
-| Model | `MODEL_ID` | `openai.gpt-oss-20b-1:0` |
+| Model | `MODEL_ID` | `openai.gpt-oss-120b-1:0` |
 | State directory | `BUDGETMATE_STATE_DIR` | `.state/` |
 
 The deployed agents read the same variables. Notebook 08 passes the Gateway, Memory and OAuth settings and the two specialists' ARNs (`SPENDING_CATEGORIZER_ARN`, `BUDGET_ANALYST_ARN`) to the unified agent as Runtime environment variables (`Runtime.launch(env_vars=...)`). Notebooks 02 and 06 pass `AWS_REGION` and `MODEL_ID` to the specialists the same way.

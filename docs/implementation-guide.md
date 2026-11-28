@@ -48,7 +48,7 @@ Times are rough and mostly spent waiting for deployments. Run the phases in orde
 ### 0.1 AWS account
 
 1. Choose a region where Amazon Bedrock AgentCore is available. This guide uses `us-east-1`.
-2. In the Bedrock console, open **Model access** and enable `openai.gpt-oss-20b-1:0`.
+2. In the Bedrock console, open **Model access** and enable `openai.gpt-oss-120b-1:0`.
 3. Make sure your IAM identity can use Bedrock AgentCore, Amazon Cognito, Amazon ECR, AWS CodeBuild, IAM (to create roles), AWS Lambda (phase 10), Secrets Manager and CloudWatch.
 4. Enable **CloudWatch Transaction Search** once per account (CloudWatch console → Application Signals → Transaction Search). Phases 9 and 11 need it to see spans.
 
@@ -87,7 +87,7 @@ Fill in `.env`:
 
 ```bash
 AWS_REGION=us-east-1
-MODEL_ID=openai.gpt-oss-20b-1:0
+MODEL_ID=openai.gpt-oss-120b-1:0
 ALPHAVANTAGE_API_KEY=...
 EXCHANGERATE_API_KEY=...
 COGNITO_TEST_USERNAME=testuser
@@ -137,7 +137,7 @@ from dotenv import load_dotenv
 load_dotenv("../.env")
 REGION = os.environ.setdefault("AWS_REGION", "us-east-1")
 os.environ["AWS_DEFAULT_REGION"] = REGION  # boto3 reads AWS_DEFAULT_REGION, not AWS_REGION
-MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-20b-1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-120b-1:0")
 ```
 
 3. Verify AWS credentials (`sts get_caller_identity`) and check that both API keys are set.
@@ -603,7 +603,7 @@ response = agentcore_data.invoke_agent_runtime(
 ```
 
 2. **Explore** the 13 built-in evaluators with `eval_client.list_evaluators()`, for example `Builtin.Correctness`, `Builtin.GoalSuccessRate`, `Builtin.ToolSelectionAccuracy` and `Builtin.ToolParameterAccuracy`.
-3. **Create a custom LLM-as-judge evaluator** (`budgetmate_quality_with_scope`) with a five-level scale (Very Poor 0.0 → Very Good 1.0) and a scope rule: anything outside personal finance that the agent answers instead of declining is rated Very Poor. The judge model is `openai.gpt-oss-20b-1:0`.
+3. **Create a custom LLM-as-judge evaluator** (`budgetmate_quality_with_scope`) with a five-level scale (Very Poor 0.0 → Very Good 1.0) and a scope rule: anything outside personal finance that the agent answers instead of declining is rated Very Poor. The judge model is `openai.gpt-oss-120b-1:0`.
 4. **Run on-demand evaluations** with `eval_client.run(agent_id=..., session_id=..., evaluators=[...])`:
 
 | Level | Evaluator | Results |

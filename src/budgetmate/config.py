@@ -19,7 +19,7 @@ SPECS_DIR = PACKAGE_DIR / "gateway" / "openapi"
 STATE_DIR = Path(os.environ.get("BUDGETMATE_STATE_DIR", PROJECT_ROOT / ".state"))
 
 DEFAULT_REGION = "us-east-1"
-DEFAULT_MODEL_ID = "openai.gpt-oss-20b-1:0"
+DEFAULT_MODEL_ID = "openai.gpt-oss-120b-1:0"
 
 
 def get_region() -> str:

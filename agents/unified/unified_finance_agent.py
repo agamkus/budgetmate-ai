@@ -23,7 +23,7 @@ from strands_tools.browser import AgentCoreBrowser
 
 # Configuration from environment variables
 REGION = os.environ.get("AWS_REGION", "us-east-1")
-MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-20b-1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "openai.gpt-oss-120b-1:0")
 
 # Gateway configuration from environment
 GATEWAY_MCP_ENDPOINT = os.environ.get("GATEWAY_MCP_ENDPOINT")
