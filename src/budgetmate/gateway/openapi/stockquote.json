@@ -1,0 +1,89 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Alpha Vantage Stock Quote API",
+    "version": "1.0",
+    "description": "Real-time and historical stock quote data"
+  },
+  "servers": [
+    {
+      "url": "https://www.alphavantage.co"
+    }
+  ],
+  "paths": {
+    "/query": {
+      "get": {
+        "summary": "Get a real-time stock quote",
+        "operationId": "getStockQuote",
+        "description": "Get the latest price and volume information for a ticker symbol",
+        "parameters": [
+          {
+            "name": "function",
+            "in": "query",
+            "description": "API function to call",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "GLOBAL_QUOTE"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Stock ticker symbol (e.g., AAPL, VOO)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stock quote",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Global Quote": {
+                      "type": "object",
+                      "properties": {
+                        "01. symbol": {
+                          "type": "string"
+                        },
+                        "05. price": {
+                          "type": "string"
+                        },
+                        "09. change": {
+                          "type": "string"
+                        },
+                        "10. change percent": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "AlphaVantageApiKey": {
+        "type": "apiKey",
+        "description": "Alpha Vantage API key, sent as the `apikey` query parameter. AgentCore Gateway adds it from its credential provider; it is not a tool input.",
+        "name": "apikey",
+        "in": "query"
+      }
+    }
+  },
+  "security": [
+    {
+      "AlphaVantageApiKey": []
+    }
+  ]
+}

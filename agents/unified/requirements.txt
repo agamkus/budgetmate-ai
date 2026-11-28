@@ -1,0 +1,9 @@
+# Runtime dependencies of the unified BudgetMate agent (installed into its container)
+bedrock-agentcore>=1.0.6
+strands-agents>=1.17.0
+strands-agents-tools>=0.2.17
+boto3>=1.42.80
+requests>=2.32.5
+# needed by the optional Browser tool (strands_tools.browser)
+playwright>=1.57.0
+nest-asyncio>=1.6.0

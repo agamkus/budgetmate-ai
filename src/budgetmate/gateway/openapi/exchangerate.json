@@ -1,0 +1,160 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ExchangeRate-API",
+    "version": "6.0",
+    "description": "Current currency exchange rates and conversions (https://www.exchangerate-api.com/docs). The API key is sent as an 'Authorization: Bearer <key>' header, which AgentCore Gateway adds from its credential provider."
+  },
+  "servers": [
+    {
+      "url": "https://v6.exchangerate-api.com/v6"
+    }
+  ],
+  "security": [
+    {
+      "ExchangeRateBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ExchangeRateBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "ExchangeRate-API key used as a bearer token. Added by AgentCore Gateway; not a tool input."
+      }
+    }
+  },
+  "paths": {
+    "/latest/{base_currency}": {
+      "get": {
+        "summary": "Get latest exchange rates",
+        "operationId": "getExchangeRates",
+        "description": "Latest exchange rates from one base currency to all supported currencies.",
+        "parameters": [
+          {
+            "name": "base_currency",
+            "in": "path",
+            "description": "ISO 4217 code of the base currency, e.g. USD",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "USD"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exchange rates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "string",
+                      "description": "'success' or 'error'"
+                    },
+                    "time_last_update_utc": {
+                      "type": "string"
+                    },
+                    "base_code": {
+                      "type": "string"
+                    },
+                    "error-type": {
+                      "type": "string",
+                      "description": "Present when result is 'error'"
+                    },
+                    "conversion_rates": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pair/{from_currency}/{to_currency}/{amount}": {
+      "get": {
+        "summary": "Convert an amount between two currencies",
+        "operationId": "convertCurrency",
+        "description": "Converts an amount from one currency to another at the latest rate. Use amount 1 to get just the exchange rate.",
+        "parameters": [
+          {
+            "name": "from_currency",
+            "in": "path",
+            "description": "ISO 4217 code of the source currency, e.g. USD",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "USD"
+            }
+          },
+          {
+            "name": "to_currency",
+            "in": "path",
+            "description": "ISO 4217 code of the target currency, e.g. EUR",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "EUR"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "path",
+            "description": "Amount in the source currency, e.g. 2000",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 2000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conversion result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "string",
+                      "description": "'success' or 'error'"
+                    },
+                    "time_last_update_utc": {
+                      "type": "string"
+                    },
+                    "base_code": {
+                      "type": "string"
+                    },
+                    "error-type": {
+                      "type": "string",
+                      "description": "Present when result is 'error'"
+                    },
+                    "target_code": {
+                      "type": "string"
+                    },
+                    "conversion_rate": {
+                      "type": "number",
+                      "description": "Units of to_currency per 1 from_currency"
+                    },
+                    "conversion_result": {
+                      "type": "number",
+                      "description": "amount converted into to_currency"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
